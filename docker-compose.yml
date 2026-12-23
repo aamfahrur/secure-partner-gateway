@@ -1,0 +1,39 @@
+name: secure-partner-gateway
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: gateway
+      POSTGRES_PASSWORD: gateway # local development only
+      POSTGRES_DB: gateway
+    ports: ["127.0.0.1:5435:5432"]
+    volumes: ["db:/var/lib/postgresql/data"]
+    healthcheck:
+      # -h: the image's init phase listens on the socket only.
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "gateway"]
+      interval: 2s
+      retries: 15
+
+  gateway:
+    build: .
+    environment:
+      DATABASE_URL: postgres://gateway:gateway@db:5432/gateway
+      SERVER_KEYS: ${SERVER_KEYS:-}
+      ALLOW_INSECURE_WEBHOOKS: ${ALLOW_INSECURE_WEBHOOKS:-false}
+    ports: ["127.0.0.1:8082:8080"]
+    stop_grace_period: 20s
+    depends_on:
+      db: { condition: service_healthy }
+
+  # Runs the attack demo once: docker compose run --rm --build demo
+  demo:
+    build: .
+    profiles: [demo]
+    entrypoint: ["/demo"]
+    environment:
+      DATABASE_URL: postgres://gateway:gateway@db:5432/gateway
+    depends_on:
+      db: { condition: service_healthy }
+
+volumes:
+  db:

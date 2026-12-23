@@ -1,0 +1,18 @@
+{
+  "note": "Public test keys. Never use them.",
+  "sender_secret": "spg_sec_L4-nJkXAoqUkCJrPIty4Lgm0SswdPyyJi-3Mwof7EOfYUskG_WScj_8U_rmnb-IUBXOKfberf6xyFqExMz1KQg",
+  "recipient_secret": "spg_sec_wielNGwyy46ovrLhS3bpuW7BlyRQF5x5dSfft64EsL8AoP7oA1E910JWEibElxwffrt8KhcqXPrrb9XwQTM5SA",
+  "method": "POST",
+  "uri": "/v1/messages",
+  "headers": {
+    "Content-Type": "application/vnd.spg.encrypted",
+    "Spg-Nonce": "TY4K2OCKAFC4GT6JPZHD7A542N",
+    "Spg-Recipient-Key": "key_a19407eb49eb51a3f066edff2ab3c7f8",
+    "Spg-Sender-Key": "key_806bf90a5872ce084987662682b8b136",
+    "Spg-Signature": "WfNjD7YbSbc8F6SCcKtbvdQs8iUREG0IawuYmbaBIEPWXYVFm3HfySEV0egUxC3uJs/ZxhMG7Hy0qHQFSsh3Bw==",
+    "Spg-Timestamp": "1800000000"
+  },
+  "signing_input": "SPG1\nrequest\nPOST\n/v1/messages\nkey_806bf90a5872ce084987662682b8b136\nkey_a19407eb49eb51a3f066edff2ab3c7f8\n1800000000\nTY4K2OCKAFC4GT6JPZHD7A542N\n612915e19790024a932306d32b9135c4ecb4a5b896831ca4cbd49ba51d765aa0",
+  "body_base64": "NWGkXyT+xQE31kpHjaYlv6G1yfFS/kZVhliwTn2VpjHYToP6OXEGGlIW3x3yvfg+clym/FjsCyq9iAX58AeWSC8UXKAvVnCg98xx0Sk=",
+  "plaintext": "{\"message\":\"hello, server B\"}"
+}
